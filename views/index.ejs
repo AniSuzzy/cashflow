@@ -1,83 +1,12 @@
-<% layout('layout', { title: 'Cashflow — Win ₦1,000,000' }) %>
 <section class="max-w-5xl mx-auto px-4 py-14">
   <div class="grid md:grid-cols-2 gap-10 items-center">
     <div>
-      <h1 class="text-3xl md:text-5xl font-extrabold text-yellow-400 leading-tight">
-        Win ₦1,000,000 — Join & Refer
-      </h1>
-      <p class="mt-4 text-gray-300">
-        Join our official WhatsApp channel, invite your friends, and earn. 
-        Withdrawals are processed on the <span class="font-semibold text-white">1st day of every month</span>.
-      </p>
-      <ul class="mt-6 text-gray-300 space-y-2">
-        <li class="badge rounded-xl px-3 py-2">₦500 per successful referral</li>
-        <li class="badge rounded-xl px-3 py-2">Refer 20 people → Get ₦10,000</li>
-        <li class="badge rounded-xl px-3 py-2">Official & transparent dashboard</li>
-      </ul>
-
-      <div class="mt-8 flex gap-3">
-        <a href="#signup" class="px-5 py-3 rounded-xl bg-yellow-400 text-gray-900 font-bold glow">Create Account</a>
-        <a href="<%= channelUrl %>" target="_blank" class="px-5 py-3 rounded-xl bg-gray-800 hover:bg-gray-700">Join Channel</a>
-      </div>
-
-      <% if (ref) { %>
-        <p class="mt-4 text-xs text-gray-400">You were invited with referral code: <span class="text-white"><%= ref %></span></p>
-      <% } %>
+      <h1 class="text-4xl font-bold mb-4">Welcome to Cashflow</h1>
+      <p class="mb-6">Join now and stand a chance to win ₦1,000,000.</p>
+      <a href="#" class="px-6 py-3 bg-blue-600 text-white rounded-lg">Get Started</a>
     </div>
-
-    <div class="bg-gray-900/40 border border-gray-800 rounded-2xl p-6">
-      <h2 class="text-xl font-bold text-white mb-3">How it works</h2>
-      <ol class="text-gray-300 space-y-2 list-decimal list-inside">
-        <li>Sign up with your details.</li>
-        <li>Join our official WhatsApp channel.</li>
-        <li>Share your unique link & earn ₦<%= refCredit %> per friend.</li>
-        <li>Withdraw on the 1st of every month once you hit 20 referrals (₦10,000).</li>
-      </ol>
-      <div class="mt-6 p-4 rounded-xl bg-gray-800/60">
-        <div class="text-gray-400 text-sm">Next withdrawal in:</div>
-        <div id="countdown" class="text-2xl font-bold text-yellow-400 mt-1">...</div>
-      </div>
+    <div>
+      <img src="https://via.placeholder.com/400" alt="Cashflow" class="rounded-xl shadow-lg">
     </div>
-  </div>
-
-  <div id="signup" class="mt-14 bg-gray-900/40 border border-gray-800 rounded-2xl p-6">
-    <h2 class="text-xl font-bold text-white mb-4">Create your Cashflow account</h2>
-    <form action="/signup" method="post" class="grid md:grid-cols-2 gap-4">
-      <input type="hidden" name="ref" value="<%= ref || '' %>">
-      <input name="fullname" required placeholder="Full Name" class="px-4 py-3 rounded-xl bg-gray-800 text-white border border-gray-700">
-      <input name="email" type="email" placeholder="Email (optional)" class="px-4 py-3 rounded-xl bg-gray-800 text-white border border-gray-700">
-      <input name="phone" placeholder="Phone (optional)" class="px-4 py-3 rounded-xl bg-gray-800 text-white border border-gray-700">
-      <input name="bankname" required placeholder="Bank Name" class="px-4 py-3 rounded-xl bg-gray-800 text-white border border-gray-700">
-      <input name="accountnumber" required placeholder="Account Number" class="px-4 py-3 rounded-xl bg-gray-800 text-white border border-gray-700">
-      <div class="md:col-span-2 flex items-center">
-        <button class="px-5 py-3 rounded-xl bg-yellow-400 text-gray-900 font-bold glow">Sign Up</button>
-      </div>
-    </form>
-    <p class="text-xs text-gray-500 mt-3">By signing up you agree that referrals will be verified for authenticity and fraud is not allowed.</p>
   </div>
 </section>
-
-<script>
-  // Countdown to the next 1st of the month
-  function nextFirstOfMonth() {
-    const now = new Date();
-    const firstThisMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-    let target = firstThisMonth;
-    if (now >= firstThisMonth) {
-      target = new Date(now.getFullYear(), now.getMonth() + 1, 1);
-    }
-    return target;
-  }
-  function updateCountdown() {
-    const target = nextFirstOfMonth();
-    const now = new Date();
-    const diff = target - now;
-    const d = Math.floor(diff / (1000*60*60*24));
-    const h = Math.floor((diff / (1000*60*60)) % 24);
-    const m = Math.floor((diff / (1000*60)) % 60);
-    const s = Math.floor((diff / 1000) % 60);
-    document.getElementById('countdown').textContent = `${d}d ${h}h ${m}m ${s}s`;
-  }
-  setInterval(updateCountdown, 1000);
-  updateCountdown();
-</script>
