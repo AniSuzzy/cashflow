@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title || "Cashflow — Official Giveaway" %></title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <meta name="description" content="Cashflow — Join our WhatsApp Channel, refer friends, and earn. Withdrawals every 1st of the month.">
+</head>
+<body class="brand-grad min-h-screen flex flex-col">
+  <header class="border-b border-gray-800">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-yellow-400 glow"></div>
+        <div class="text-left">
+          <div class="text-xl font-bold text-yellow-400">Cashflow</div>
+          <div class="text-xs text-gray-400">Official Referral Program</div>
+        </div>
+      </div>
+      <nav class="text-gray-300 text-sm flex gap-4">
+        <a href="/" class="hover:text-white">Home</a>
+        <% if (user) { %>
+          <a href="/dashboard" class="hover:text-white">Dashboard</a>
+          <form action="/logout" method="post" class="inline">
+            <button class="ml-2 px-3 py-1 rounded bg-gray-800 hover:bg-gray-700">Logout</button>
+          </form>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <%- body %>
+  </main>
+
+  <footer class="border-t border-gray-800">
+    <div class="max-w-5xl mx-auto px-4 py-6 text-gray-400 text-sm">
+      © <%= new Date().getFullYear() %> Cashflow by AniSuzzy Media. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>

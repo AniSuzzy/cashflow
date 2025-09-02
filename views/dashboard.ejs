@@ -1,0 +1,96 @@
+<% layout('layout', { title: 'Cashflow — Dashboard' }) %>
+<section class="max-w-5xl mx-auto px-4 py-10">
+  <h1 class="text-2xl md:text-3xl font-extrabold text-yellow-400">Welcome, <%= user.fullname %> 👋</h1>
+  <p class="text-gray-300 mt-2">Track your referrals and earnings. Withdrawals are processed on the 1st of every month.</p>
+
+  <div class="grid md:grid-cols-3 gap-4 mt-6">
+    <div class="bg-gray-900/40 border border-gray-800 rounded-2xl p-5">
+      <div class="text-gray-400 text-sm">Referrals</div>
+      <div class="text-3xl font-extrabold text-white"><%= referralsCount %></div>
+    </div>
+    <div class="bg-gray-900/40 border border-gray-800 rounded-2xl p-5">
+      <div class="text-gray-400 text-sm">Earnings</div>
+      <div class="text-3xl font-extrabold text-white">₦<%= earnings.toLocaleString() %></div>
+      <div class="text-xs text-gray-400 mt-1">₦<%= credit %> per referral</div>
+    </div>
+    <div class="bg-gray-900/40 border border-gray-800 rounded-2xl p-5">
+      <div class="text-gray-400 text-sm">Next Withdrawal</div>
+      <div id="countdown" class="text-2xl font-bold text-yellow-400 mt-1">...</div>
+    </div>
+  </div>
+
+  <div class="mt-8 bg-gray-900/40 border border-gray-800 rounded-2xl p-5">
+    <div class="text-gray-400 text-sm mb-1">Your unique referral link</div>
+    <div class="flex flex-col md:flex-row gap-3 md:items-center">
+      <input id="refLink" readonly value="<%= referralLink %>" class="flex-1 px-4 py-3 rounded-xl bg-gray-800 text-white border border-gray-700">
+      <button onclick="copyRef()" class="px-5 py-3 rounded-xl bg-yellow-400 text-gray-900 font-bold glow">Copy</button>
+    </div>
+    <p class="text-xs text-gray-500 mt-2">Share this link. Each friend who signs up with it earns you ₦<%= credit %>.</p>
+  </div>
+
+  <div class="mt-8 bg-gray-900/40 border border-gray-800 rounded-2xl p-5">
+    <h2 class="text-lg font-bold text-white mb-3">Bank Details (for payout)</h2>
+    <div class="grid md:grid-cols-3 gap-3 text-gray-300">
+      <div><span class="text-gray-400 text-sm block">Account Name</span><%= user.fullname %></div>
+      <div><span class="text-gray-400 text-sm block">Bank Name</span><%= user.bankname %></div>
+      <div><span class="text-gray-400 text-sm block">Account Number</span><%= user.accountnumber %></div>
+    </div>
+    <p class="text-xs text-gray-500 mt-2">Payouts are processed on the 1st. Minimum: <%= threshold %> referrals (₦10,000).</p>
+    <% if (canWithdraw) { %>
+      <div class="mt-3 inline-block px-4 py-2 rounded-xl bg-green-500 text-black font-semibold">Ready for withdrawal ✅</div>
+    <% } else { %>
+      <div class="mt-3 inline-block px-4 py-2 rounded-xl bg-gray-800 text-gray-300">Keep inviting to reach payout</div>
+    <% } %>
+  </div>
+</section>
+
+<!-- Modal: Join Channel (on first visit after signup) -->
+<div id="welcomeModal" class="fixed inset-0 bg-black bg-opacity-60 items-center justify-center hidden">
+  <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 max-w-md mx-4">
+    <h3 class="text-xl font-bold text-yellow-400">Join our Official WhatsApp Channel</h3>
+    <p class="text-gray-300 mt-2">Tap the button below to join. Come back to your dashboard to copy your referral link.</p>
+    <a href="<%= channelUrl %>" target="_blank" class="mt-4 inline-block px-5 py-3 rounded-xl bg-yellow-400 text-gray-900 font-bold glow">Join Channel</a>
+    <button onclick="closeWelcome()" class="mt-3 block px-5 py-2 rounded-xl bg-gray-800">Close</button>
+  </div>
+</div>
+
+<script>
+  // Countdown
+  const targetISO = "<%= nextPayoutISO %>";
+  function updateCountdown() {
+    const target = new Date(targetISO);
+    const now = new Date();
+    const diff = target - now;
+    const d = Math.floor(diff / (1000*60*60*24));
+    const h = Math.floor((diff / (1000*60*60)) % 24);
+    const m = Math.floor((diff / (1000*60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+    const el = document.getElementById('countdown');
+    if (diff <= 0) el.textContent = "Processing today";
+    else el.textContent = `${d}d ${h}h ${m}m ${s}s`;
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // Copy referral link
+  function copyRef() {
+    const input = document.getElementById('refLink');
+    input.select();
+    input.setSelectionRange(0, 99999);
+    document.execCommand('copy');
+    alert('Referral link copied!');
+  }
+
+  // Show welcome modal if query ?welcome=1
+  function getQuery(name) {
+    const url = new URL(window.location.href);
+    return url.searchParams.get(name);
+  }
+  function closeWelcome() {
+    document.getElementById('welcomeModal').classList.add('hidden');
+  }
+  if (getQuery('welcome') === '1') {
+    document.getElementById('welcomeModal').classList.remove('hidden');
+    document.getElementById('welcomeModal').classList.add('flex');
+  }
+</script>
